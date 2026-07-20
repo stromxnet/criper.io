@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Reports - Navya Dairy{% endblock %}
+{% block content %}
+
+<h1>Farmer-wise summary</h1>
+<p class="subtitle">Totals across all recorded entries</p>
+
+{% if summary %}
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>Farmer</th>
+            <th>Total entries</th>
+            <th>Total liters</th>
+            <th>Avg fat %</th>
+            <th>Total amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in summary %}
+        <tr>
+            <td>{{ row.farmer_name }}</td>
+            <td>{{ row.total_entries }}</td>
+            <td>{{ "%.1f"|format(row.total_liters) }}</td>
+            <td>{{ "%.1f"|format(row.avg_fat) }}</td>
+            <td>&#8377;{{ "%.2f"|format(row.total_amount) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty-state">No data yet. <a href="{{ url_for('add_entry') }}">Add an entry</a> to see reports.</p>
+{% endif %}
+
+{% endblock %}

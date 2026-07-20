@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}All entries - Navya Dairy{% endblock %}
+{% block content %}
+
+<div class="section-header">
+    <h1>All entries</h1>
+    <a class="btn" href="{{ url_for('add_entry') }}">+ Add entry</a>
+</div>
+
+{% if entries %}
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Farmer</th>
+            <th>Shift</th>
+            <th>Liters</th>
+            <th>Fat %</th>
+            <th>Rate</th>
+            <th>Amount</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in entries %}
+        <tr>
+            <td>{{ e.entry_date }}</td>
+            <td>{{ e.farmer_name }}</td>
+            <td>{{ e.shift }}</td>
+            <td>{{ e.quantity_liters }}</td>
+            <td>{{ e.fat_percent }}</td>
+            <td>&#8377;{{ e.rate_per_liter }}</td>
+            <td>&#8377;{{ "%.2f"|format(e.amount) }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('delete_entry', entry_id=e.id) }}"
+                      onsubmit="return confirm('Delete this entry?');">
+                    <button type="submit" class="btn-link">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty-state">No entries yet. <a href="{{ url_for('add_entry') }}">Add your first entry</a>.</p>
+{% endif %}
+
+{% endblock %}

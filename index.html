@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Navya Dairy{% endblock %}
+{% block content %}
+
+<h1>Dashboard</h1>
+<p class="subtitle">Today: {{ today }}</p>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <p class="stat-label">Today's collection</p>
+        <p class="stat-value">{{ "%.1f"|format(today_totals.liters) }} L</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-label">Today's amount</p>
+        <p class="stat-value">&#8377;{{ "%.2f"|format(today_totals.amount) }}</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-label">Today's entries</p>
+        <p class="stat-value">{{ today_totals.entries }}</p>
+    </div>
+</div>
+
+<div class="section-header">
+    <h2>Recent entries</h2>
+    <a class="btn" href="{{ url_for('add_entry') }}">+ Add entry</a>
+</div>
+
+{% if recent_entries %}
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Farmer</th>
+            <th>Shift</th>
+            <th>Liters</th>
+            <th>Fat %</th>
+            <th>Rate</th>
+            <th>Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in recent_entries %}
+        <tr>
+            <td>{{ e.entry_date }}</td>
+            <td>{{ e.farmer_name }}</td>
+            <td>{{ e.shift }}</td>
+            <td>{{ e.quantity_liters }}</td>
+            <td>{{ e.fat_percent }}</td>
+            <td>&#8377;{{ e.rate_per_liter }}</td>
+            <td>&#8377;{{ "%.2f"|format(e.amount) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty-state">No entries yet. <a href="{{ url_for('add_entry') }}">Add your first entry</a>.</p>
+{% endif %}
+
+{% endblock %}

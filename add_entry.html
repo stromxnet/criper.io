@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Add entry - Navya Dairy{% endblock %}
+{% block content %}
+
+<h1>Add milk collection entry</h1>
+
+<form method="POST" class="form" action="{{ url_for('add_entry') }}">
+    <label>
+        Farmer name
+        <input type="text" name="farmer_name" placeholder="e.g. Ramesh Yadav" required>
+    </label>
+
+    <label>
+        Date
+        <input type="date" name="entry_date" value="{{ today }}" required>
+    </label>
+
+    <label>
+        Shift
+        <select name="shift" required>
+            <option value="Morning">Morning</option>
+            <option value="Evening">Evening</option>
+        </select>
+    </label>
+
+    <label>
+        Quantity (liters)
+        <input type="number" step="0.1" min="0" name="quantity_liters" placeholder="e.g. 12.5" required>
+    </label>
+
+    <label>
+        Fat %
+        <input type="number" step="0.1" min="0" name="fat_percent" placeholder="e.g. 4.2" required>
+    </label>
+
+    <label>
+        Rate per liter (&#8377;)
+        <input type="number" step="0.1" min="0" name="rate_per_liter" placeholder="e.g. 45" required>
+    </label>
+
+    <button type="submit" class="btn btn-primary">Save entry</button>
+</form>
+
+{% endblock %}
